@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563EB" />
+  <meta name="description" content="Plataforma pessoal de estudos, planejamento flexível e acompanhamento de desempenho para o ENEM 2027." />
+  <title>ENEM 2027 — Plataforma Pessoal de Estudos</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Desktop / Drawer Mobile -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <span class="brand-title">ENEM 2027</span>
+            <span class="brand-sub">Estudo Estratégico</span>
+          </div>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Fechar menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-xp-mini" id="sidebarXpCard">
+        <div class="xp-row">
+          <span class="xp-level" id="sideLevelLabel">Nível 1</span>
+          <span class="xp-points" id="sideXpLabel">0 XP</span>
+        </div>
+        <div class="progress-bar-sm">
+          <div class="progress-fill" id="sideXpBar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-view="inicio">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Início</span>
+        </button>
+        <button class="nav-item" data-view="conteudos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Conteúdos</span>
+          <span class="nav-badge" id="navCatalogBadge">0/167</span>
+        </button>
+        <button class="nav-item" data-view="planejamento">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Planejamento semanal</span>
+        </button>
+        <button class="nav-item" data-view="produtividade">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Produtividade</span>
+        </button>
+        <button class="nav-item" data-view="simulados">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Simulados</span>
+        </button>
+        <button class="nav-item" data-view="redacao">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Redação</span>
+        </button>
+        <button class="nav-item" data-view="revisoes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span>Revisões</span>
+          <span class="nav-badge warn" id="navReviewsBadge" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-view="conquistas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span>Conquistas</span>
+        </button>
+        <button class="nav-item" data-view="relatorios">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Relatórios</span>
+        </button>
+        <button class="nav-item" data-view="configuracoes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Configurações</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline btn-sm btn-block" id="quickBackupBtn" title="Salvar cópia dos seus dados">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar Backup
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <!-- Topbar Mobile / Status Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Abrir menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="page-title" id="topbarTitle">Início</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="active-timer-pill" id="activeTimerPill" style="display:none" title="Sessão de estudo em andamento">
+            <span class="pulse-dot"></span>
+            <span id="pillTimerText">00:00:00</span>
+          </span>
+          <button class="btn btn-primary btn-sm" id="quickStudyBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span class="hide-xs">Iniciar Estudo</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-container" id="mainContent">
+        <!-- ==================== 1. INÍCIO (DASHBOARD) ==================== -->
+        <section class="view active" id="view-inicio">
+          <div class="welcome-banner card">
+            <div>
+              <p class="eyebrow" id="dashDateWeek">Carregando data...</p>
+              <h2 class="welcome-heading" id="dashGreeting">Olá, Estudante</h2>
+              <p class="muted-text">Acompanhe sua evolução real rumo ao ENEM 2027 sem cronogramas engessados.</p>
+            </div>
+            <div class="overall-progress-box">
+              <div class="flex-between">
+                <span class="label-sm">Progresso geral do catálogo</span>
+                <strong id="dashOverallPct">0%</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="dashOverallBar" style="width: 0%"></div>
+              </div>
+              <span class="caption-text" id="dashOverallSub">0 de 167 conteúdos concluídos</span>
+            </div>
+          </div>
+
+          <!-- KPI Grid -->
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <span class="kpi-label">Conteúdos concluídos</span>
+              <strong class="kpi-value" id="kpiCompletedContents">0 / 167</strong>
+              <span class="kpi-foot" id="kpiSubtopicsCount">0 subtópicos marcados</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Questões resolvidas</span>
+              <strong class="kpi-value" id="kpiQuestionsTotal">0</strong>
+              <span class="kpi-foot" id="kpiAccuracyRate">0% de aproveitamento</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Horas acumuladas</span>
+              <strong class="kpi-value" id="kpiHoursTotal">0h 00m</strong>
+              <span class="kpi-foot" id="kpiSessionsCount">0 sessões registradas</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Redações produzidas</span>
+              <strong class="kpi-value" id="kpiEssaysCount">0</strong>
+              <span class="kpi-foot" id="kpiEssayAvg">Média: —</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Simulados realizados</span>
+              <strong class="kpi-value" id="kpiExamsCount">0</strong>
+              <span class="kpi-foot" id="kpiExamLast">Nenhum simulado ainda</span>
+            </div>
+          </div>
+
+          <!-- Continue de onde parou + Minha semana -->
+          <div class="grid-2-col">
+            <div class="card" id="continueCard">
+              <div class="card-header">
+                <h3>Continue de onde parou</h3>
+                <span class="badge badge-neutral">Último acesso</span>
+              </div>
+              <div id="continueBody"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Minha semana</h3>
+                <button class="btn btn-ghost btn-sm" data-goto="planejamento">Abrir planejador</button>
+              </div>
+              <div id="myWeekBody"></div>
+            </div>
+          </div>
+
+          <!-- Resumos Rápidos -->
+          <div class="grid-2-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>Próximas atividades e conteúdos prioritários</h3>
+                <button class="btn btn-ghost btn-sm" data-goto="conteudos">Ver catálogo</button>
+              </div>
+              <div id="dashPendingList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Revisões próximas e próximo simulado</h3>
+                <button class="btn btn-ghost btn-sm" data-goto="revisoes">Revisões</button>
+              </div>
+              <div id="dashReviewsAndExam"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. CONTEÚDOS ==================== -->
+        <section class="view" id="view-conteudos">
+          <div class="section-intro">
+            <div>
+              <h2>Catálogo Oficial de Conteúdos — ENEM 2027</h2>
+              <p class="muted-text">Baseado integralmente no Checklist Plataforma Assaad (167 conteúdos, 978 subtópicos) com classificação qualitativa de incidência histórica ENEM (2009–2025) e Matriz INEP.</p>
+            </div>
+          </div>
+
+          <!-- Progresso por Área -->
+          <div class="area-summary-grid" id="areaProgressCards"></div>
+
+          <!-- Filtros -->
+          <div class="card filter-bar">
+            <div class="filter-row">
+              <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="catalogSearch" placeholder="Buscar conteúdo ou subtópico (ex: Geometria, Ecologia, Crase)..." />
+              </div>
+              <select id="filterArea" aria-label="Filtrar por área">
+                <option value="all">Todas as áreas</option>
+                <option value="matematica">Matemática e suas Tecnologias</option>
+                <option value="natureza">Ciências da Natureza</option>
+                <option value="humanas">Ciências Humanas</option>
+                <option value="linguagens">Linguagens e Códigos</option>
+                <option value="redacao">Redação</option>
+              </select>
+              <select id="filterDisciplina" aria-label="Filtrar por disciplina">
+                <option value="all">Todas as disciplinas</option>
+              </select>
+              <select id="filterPrioridade" aria-label="Filtrar por prioridade">
+                <option value="all">Todas as prioridades</option>
+                <option value="alta">Alta prioridade (Alta incidência)</option>
+                <option value="media">Média prioridade</option>
+                <option value="complementar">Prioridade complementar</option>
+              </select>
+              <select id="filterStatus" aria-label="Filtrar por status">
+                <option value="all">Todos os status</option>
+                <option value="nao_iniciado">Não iniciado</option>
+                <option value="em_andamento">Em andamento</option>
+                <option value="concluido">Concluído</option>
+              </select>
+            </div>
+            <div class="filter-meta">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="filterHasVideo" />
+                <span>Somente conteúdos com indicação "Assistir aula" no checklist</span>
+              </label>
+              <span class="caption-text" id="catalogResultCount">Exibindo 167 conteúdos</span>
+            </div>
+          </div>
+
+          <!-- Lista de Conteúdos -->
+          <div class="catalog-list" id="catalogList"></div>
+        </section>
+
+        <!-- ==================== 3. PLANEJAMENTO SEMANAL ==================== -->
+        <section class="view" id="view-planejamento">
+          <div class="section-header-flex">
+            <div>
+              <h2>Planejamento Semanal Flexível</h2>
+              <p class="muted-text">Escolha o que estudar conforme suas prioridades e dificuldades. Sem amarras fixas.</p>
+            </div>
+            <div class="week-switcher">
+              <button class="btn btn-outline btn-sm" id="prevWeekBtn" title="Semana anterior">&larr; Anterior</button>
+              <span class="week-label" id="plannerWeekLabel">Semana Atual</span>
+              <button class="btn btn-outline btn-sm" id="currentWeekBtn" title="Ir para semana atual">Hoje</button>
+              <button class="btn btn-outline btn-sm" id="nextWeekBtn" title="Próxima semana">Próxima &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Resumo da Semana e Ações -->
+          <div class="card planner-toolbar">
+            <div class="planner-stats-inline">
+              <div>
+                <span class="caption-text">Progresso da semana</span>
+                <strong id="plannerWeekProgressText">0/0 atividades (0%)</strong>
+              </div>
+              <div>
+                <span class="caption-text">Carga planejada vs. meta</span>
+                <strong id="plannerHoursSummary">0h / 28h</strong>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary btn-sm" id="openAddPlanTaskBtn">+ Adicionar atividade</button>
+              <button class="btn btn-outline btn-sm" id="carryOverTasksBtn">Transferir pendentes p/ próxima semana</button>
+            </div>
+          </div>
+
+          <div class="planner-layout">
+            <!-- Grade dos 7 dias -->
+            <div class="days-grid" id="plannerDaysGrid"></div>
+
+            <!-- Painel lateral de sugestões inteligentes -->
+            <aside class="card suggestions-panel">
+              <h3>Sugestões inteligentes</h3>
+              <p class="caption-text">Conteúdos pendentes ordenados por prioridade ENEM, dificuldade pessoal e menor taxa de acertos.</p>
+              <div id="plannerSuggestionsList" class="suggestions-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== 4. PRODUTIVIDADE ==================== -->
+        <section class="view" id="view-produtividade">
+          <div class="section-header-flex">
+            <div>
+              <h2>Produtividade e Acompanhamento</h2>
+              <p class="muted-text">Cronometre suas sessões em tempo real ou registre estudos e questões realizadas.</p>
+            </div>
+          </div>
+
+          <div class="grid-2-col">
+            <!-- Cronômetro de Sessão de Estudo -->
+            <div class="card timer-card">
+              <div class="card-header">
+                <h3>Cronômetro de Sessão de Estudo</h3>
+                <span class="badge badge-primary" id="studyTimerStateBadge">Pronto</span>
+              </div>
+              <div class="timer-display-lg" id="studyStopwatchDisplay">00:00:00</div>
+              <p class="caption-text text-center">Baseado em timestamps reais: mantém precisão mesmo em segundo plano.</p>
+
+              <div class="form-grid-2 mt-1">
+                <div class="form-group">
+                  <label for="timerDisciplina">Disciplina</label>
+                  <select id="timerDisciplina"></select>
+                </div>
+                <div class="form-group">
+                  <label for="timerConteudo">Conteúdo (opcional)</label>
+                  <select id="timerConteudo"></select>
+                </div>
+              </div>
+
+              <div class="timer-controls">
+                <button class="btn btn-primary" id="startStudyTimerBtn">Iniciar</button>
+                <button class="btn btn-outline" id="pauseStudyTimerBtn" disabled>Pausar</button>
+                <button class="btn btn-success" id="finishStudyTimerBtn" disabled>Encerrar e Salvar</button>
+                <button class="btn btn-ghost" id="resetStudyTimerBtn" disabled>Zerar</button>
+              </div>
+            </div>
+
+            <!-- Registro Manual Rápido -->
+            <div class="card">
+              <div class="card-header">
+                <h3>Registro Manual de Estudo e Questões</h3>
+              </div>
+              <form id="manualStudyForm" class="stack-form">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="manualDate">Data</label>
+                    <input type="date" id="manualDate" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="manualMinutes">Tempo estudado (minutos)</label>
+                    <input type="number" id="manualMinutes" min="0" max="720" value="60" required />
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="manualDisciplina">Disciplina</label>
+                    <select id="manualDisciplina" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="manualConteudo">Conteúdo</label>
+                    <select id="manualConteudo"></select>
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="manualQuestions">Questões resolvidas</label>
+                    <input type="number" id="manualQuestions" min="0" max="500" value="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="manualCorrect">Acertos</label>
+                    <input type="number" id="manualCorrect" min="0" max="500" value="0" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Registrar Atividade</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Gráficos Reais -->
+          <div class="charts-grid">
+            <div class="card">
+              <h3>Horas estudadas por semana</h3>
+              <div class="canvas-wrap"><canvas id="chartWeeklyHours"></canvas></div>
+            </div>
+            <div class="card">
+              <h3>Horas estudadas por disciplina</h3>
+              <div class="canvas-wrap"><canvas id="chartDisciplineHours"></canvas></div>
+            </div>
+            <div class="card">
+              <h3>Evolução do percentual de acertos</h3>
+              <div class="canvas-wrap"><canvas id="chartAccuracyTrend"></canvas></div>
+            </div>
+            <div class="card">
+              <h3>Distribuição entre as áreas do conhecimento</h3>
+              <div class="canvas-wrap"><canvas id="chartAreaDistribution"></canvas></div>
+            </div>
+            <div class="card span-2">
+              <h3>Conteúdos concluídos por disciplina</h3>
+              <div class="canvas-wrap"><canvas id="chartCompletedByDisc"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Histórico recente -->
+          <div class="card">
+            <h3>Últimas sessões registradas</h3>
+            <div id="recentSessionsList"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. SIMULADOS ==================== -->
+        <section class="view" id="view-simulados">
+          <div class="section-header-flex">
+            <div>
+              <h2>Central de Simulados</h2>
+              <p class="muted-text">Cronômetro oficial estilo dia de prova ENEM, calendário dominical e análise de evolução.</p>
+            </div>
+            <div class="tabs-inline" id="examTabs">
+              <button class="tab-btn active" data-examtab="cronometro">Cronômetro ENEM</button>
+              <button class="tab-btn" data-examtab="historico">Registro e Evolução</button>
+              <button class="tab-btn" data-examtab="calendario">Calendário (Domingos)</button>
+            </div>
+          </div>
+
+          <!-- Sub-aba 1: Cronômetro Estilo ENEM -->
+          <div class="exam-tab-pane active" id="examtab-cronometro">
+            <div id="examMilestoneBanner" class="milestone-alert" style="display:none"></div>
+            <div class="grid-2-col">
+              <div class="card exam-clock-card">
+                <div class="card-header">
+                  <h3>Cronômetro Oficial de Prova</h3>
+                  <span class="badge badge-primary" id="examClockStatus">Configurado</span>
+                </div>
+
+                <div class="exam-times-meta">
+                  <div>
+                    <span class="caption-text">Início</span>
+                    <strong id="examStartClockLabel">13:30</strong>
+                  </div>
+                  <div>
+                    <span class="caption-text">Previsto Término</span>
+                    <strong id="examEndClockLabel">19:00</strong>
+                  </div>
+                  <div>
+                    <span class="caption-text">Duração Total</span>
+                    <strong id="examTotalDurLabel">5h 30m</strong>
+                  </div>
+                </div>
+
+                <div class="timer-display-xl" id="examRemainingDisplay">05:30:00</div>
+                <div class="flex-between caption-text">
+                  <span>Tempo transcorrido: <strong id="examElapsedDisplay">00:00:00</strong></span>
+                  <span id="examPctDisplay">0%</span>
+                </div>
+                <div class="progress-bar mt-05">
+                  <div class="progress-fill" id="examProgressBar" style="width: 0%"></div>
+                </div>
+
+                <div class="timer-controls mt-1">
+                  <button class="btn btn-primary" id="examStartBtn">Iniciar Prova</button>
+                  <button class="btn btn-outline" id="examPauseBtn" disabled>Pausar</button>
+                  <button class="btn btn-outline" id="examResumeBtn" style="display:none">Continuar</button>
+                  <button class="btn btn-ghost" id="examResetBtn">Reiniciar</button>
+                </div>
+
+                <hr class="divider" />
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label for="examPresetSelect">Modelo ENEM</label>
+                    <select id="examPresetSelect">
+                      <option value="330">Dia 1 (5h30 — Ling/Hum/Red)</option>
+                      <option value="300">Dia 2 (5h00 — Nat/Mat)</option>
+                      <option value="custom">Personalizado</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="examDurationInput">Duração (min)</label>
+                    <input type="number" id="examDurationInput" min="15" max="600" value="330" />
+                  </div>
+                  <div class="form-group">
+                    <label for="examStartTimeInput">Horário início</label>
+                    <input type="time" id="examStartTimeInput" value="13:30" />
+                  </div>
+                </div>
+                <div class="flex-between mt-05">
+                  <label class="checkbox-inline">
+                    <input type="checkbox" id="examSoundToggle" checked />
+                    <span>Avisos sonoros nos marcos de hora</span>
+                  </label>
+                  <button type="button" class="btn btn-ghost btn-sm" id="testExamSoundBtn">Testar som</button>
+                </div>
+              </div>
+
+              <!-- Quadro de Horários Estilo ENEM -->
+              <div class="card">
+                <div class="card-header">
+                  <h3>Quadro de Horários — Aplicação</h3>
+                  <span class="badge badge-neutral">Marcadores de tempo</span>
+                </div>
+                <p class="caption-text">Acompanhamento visual inspirado no quadro de sala do ENEM. Os marcos são atualizados automaticamente conforme o relógio avança.</p>
+                <div class="enem-board" id="enemScheduleBoard"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-aba 2: Registro e Evolução de Simulados -->
+          <div class="exam-tab-pane" id="examtab-historico">
+            <div class="grid-2-col">
+              <div class="card">
+                <h3>Registrar Simulado Realizado</h3>
+                <form id="examRecordForm" class="stack-form">
+                  <div class="form-grid-2">
+                    <div class="form-group">
+                      <label for="recExamDate">Data</label>
+                      <input type="date" id="recExamDate" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="recExamType">Tipo de simulado</label>
+                      <select id="recExamType">
+                        <option value="Simulado Completo (180q)">Simulado Completo (180q)</option>
+                        <option value="ENEM Dia 1 (90q + Redação)">ENEM Dia 1 (90q + Redação)</option>
+                        <option value="ENEM Dia 2 (90q)">ENEM Dia 2 (90q)</option>
+                        <option value="Simulado por Área (45q)">Simulado por Área (45q)</option>
+                        <option value="Prova Antiga ENEM">Prova Antiga ENEM</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-grid-2">
+                    <div class="form-group">
+                      <label for="recExamTotalQ">Total de questões</label>
+                      <input type="number" id="recExamTotalQ" min="1" max="180" value="90" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="recExamTime">Tempo utilizado (ex: 4h 45m)</label>
+                      <input type="text" id="recExamTime" placeholder="Ex: 4h 50m" />
+                    </div>
+                  </div>
+                  <div class="area-inputs-box">
+                    <span class="label-sm">Acertos por área (informe apenas as áreas aplicadas)</span>
+                    <div class="form-grid-2 mt-05">
+                      <div class="form-group">
+                        <label for="recExamLing">Linguagens (acertos)</label>
+                        <input type="number" id="recExamLing" min="0" max="45" value="0" />
+                      </div>
+                      <div class="form-group">
+                        <label for="recExamHum">Ciências Humanas (acertos)</label>
+                        <input type="number" id="recExamHum" min="0" max="45" value="0" />
+                      </div>
+                      <div class="form-group">
+                        <label for="recExamNat">Ciências da Natureza (acertos)</label>
+                        <input type="number" id="recExamNat" min="0" max="45" value="0" />
+                      </div>
+                      <div class="form-group">
+                        <label for="recExamMat">Matemática (acertos)</label>
+                        <input type="number" id="recExamMat" min="0" max="45" value="0" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="recExamObs">Observações (gestão de tempo, distrações, conteúdos a revisar)</label>
+                    <textarea id="recExamObs" rows="2" placeholder="Anote suas percepções sobre a prova..."></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">Salvar Simulado</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <h3>Evolução entre Simulados (%)</h3>
+                <div class="canvas-wrap"><canvas id="chartExamEvolution"></canvas></div>
+                <div id="examsHistoryList" class="mt-1"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-aba 3: Calendário de Simulados (Domingos) -->
+          <div class="exam-tab-pane" id="examtab-calendario">
+            <div class="card">
+              <div class="card-header">
+                <h3>Calendário de Simulados 2027 (Foco nos Domingos)</h3>
+                <div class="btn-group">
+                  <select id="examCalMonthSelect" aria-label="Mês do calendário">
+                    <option value="0">Janeiro 2027</option>
+                    <option value="1">Fevereiro 2027</option>
+                    <option value="2">Março 2027</option>
+                    <option value="3">Abril 2027</option>
+                    <option value="4">Maio 2027</option>
+                    <option value="5">Junho 2027</option>
+                    <option value="6">Julho 2027</option>
+                    <option value="7">Agosto 2027</option>
+                    <option value="8">Setembro 2027</option>
+                    <option value="9">Outubro 2027</option>
+                    <option value="10">Novembro 2027</option>
+                  </select>
+                </div>
+              </div>
+              <p class="caption-text">Clique em qualquer domingo (ou dia disponível) para programar um simulado ou dia de correção.</p>
+              <div class="calendar-grid" id="examCalendarGrid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. REDAÇÃO ==================== -->
+        <section class="view" id="view-redacao">
+          <div class="section-header-flex">
+            <div>
+              <h2>Central de Redação ENEM</h2>
+              <p class="muted-text">Sorteador inteligente por eixos temáticos, registro das 5 competências e evolução da nota.</p>
+            </div>
+          </div>
+
+          <!-- Sorteador de Temas -->
+          <div class="card theme-drawer-card">
+            <div class="flex-between wrap-gap">
+              <div>
+                <span class="badge badge-primary">Prática Semanal</span>
+                <h3 class="mt-05">Sorteador de Propostas de Redação</h3>
+              </div>
+              <div class="btn-group">
+                <select id="essayAxisFilter" aria-label="Filtrar por eixo temático">
+                  <option value="all">Todos os eixos temáticos</option>
+                  <option value="Educação">Educação</option>
+                  <option value="Saúde">Saúde</option>
+                  <option value="Tecnologia">Tecnologia</option>
+                  <option value="Meio ambiente">Meio ambiente</option>
+                  <option value="Cultura">Cultura</option>
+                  <option value="Cidadania">Cidadania</option>
+                  <option value="Desigualdade social">Desigualdade social</option>
+                  <option value="Direitos humanos">Direitos humanos</option>
+                  <option value="Trabalho">Trabalho</option>
+                  <option value="Segurança">Segurança</option>
+                  <option value="Sociedade">Sociedade</option>
+                  <option value="Outros temas relevantes">Outros temas relevantes</option>
+                </select>
+                <button class="btn btn-primary" id="drawEssayThemeBtn">Sortear tema da semana</button>
+              </div>
+            </div>
+
+            <div id="drawnThemeResult" class="drawn-theme-box">
+              <p class="muted-text">Clique em <strong>"Sortear tema da semana"</strong> para receber uma proposta sem repetir os temas sorteados recentemente.</p>
+            </div>
+          </div>
+
+          <!-- Registrar Redação + Gráficos -->
+          <div class="grid-2-col">
+            <div class="card">
+              <h3>Registrar Redação Produzida</h3>
+              <form id="essayRecordForm" class="stack-form">
+                <div class="form-group">
+                  <label for="essayTitleInput">Tema da redação</label>
+                  <input type="text" id="essayTitleInput" required placeholder="Digite ou use o tema sorteado acima" />
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="essayDateInput">Data de produção</label>
+                    <input type="date" id="essayDateInput" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="essayStatusInput">Status da correção</label>
+                    <select id="essayStatusInput">
+                      <option value="Corrigida">Corrigida</option>
+                      <option value="Aguardando correção">Aguardando correção</option>
+                      <option value="Rascunho">Rascunho</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="competences-grid">
+                  <div class="form-group">
+                    <label for="comp1">C1 (Norma Culta)</label>
+                    <input type="number" id="comp1" min="0" max="200" step="20" value="160" />
+                  </div>
+                  <div class="form-group">
+                    <label for="comp2">C2 (Tema/Repertório)</label>
+                    <input type="number" id="comp2" min="0" max="200" step="20" value="160" />
+                  </div>
+                  <div class="form-group">
+                    <label for="comp3">C3 (Argumentação)</label>
+                    <input type="number" id="comp3" min="0" max="200" step="20" value="160" />
+                  </div>
+                  <div class="form-group">
+                    <label for="comp4">C4 (Coesão)</label>
+                    <input type="number" id="comp4" min="0" max="200" step="20" value="160" />
+                  </div>
+                  <div class="form-group">
+                    <label for="comp5">C5 (Intervenção)</label>
+                    <input type="number" id="comp5" min="0" max="200" step="20" value="160" />
+                  </div>
+                  <div class="form-group">
+                    <label>Nota Final</label>
+                    <div class="final-score-pill" id="essayTotalPreview">800</div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="essayDifficultiesInput">Principais dificuldades</label>
+                  <input type="text" id="essayDifficultiesInput" placeholder="Ex: Conectivos interparágrafos, detalhamento da intervenção" />
+                </div>
+                <div class="form-group">
+                  <label for="essayNotesInput">Observações</label>
+                  <textarea id="essayNotesInput" rows="2" placeholder="Anotações para a próxima reescrita..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Salvar Redação</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3>Evolução das Notas e Competências</h3>
+              <div class="canvas-wrap"><canvas id="chartEssayScores"></canvas></div>
+              <div class="canvas-wrap mt-1"><canvas id="chartCompetencesAvg"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Histórico de Redações & Banco Completo -->
+          <div class="grid-2-col">
+            <div class="card">
+              <h3>Histórico de Redações</h3>
+              <div id="essaysHistoryList"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Banco de Propostas</h3>
+                <button class="btn btn-outline btn-sm" id="addCustomPromptBtn">+ Nova proposta</button>
+              </div>
+              <div id="essayBankList" class="scrollable-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 7. REVISÕES ==================== -->
+        <section class="view" id="view-revisoes">
+          <div class="section-header-flex">
+            <div>
+              <h2>Central de Revisões</h2>
+              <p class="muted-text">Retome conteúdos estratégicos no momento certo com base no tempo decorrido e nas suas dificuldades.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="openAddReviewBtn">+ Agendar revisão</button>
+          </div>
+
+          <div class="grid-2-col">
+            <div class="card">
+              <h3>Revisões Pendentes e Agendadas</h3>
+              <div id="pendingReviewsList"></div>
+            </div>
+
+            <div class="card">
+              <h3>Sugestões Inteligentes de Revisão</h3>
+              <p class="caption-text">Baseadas em conteúdos concluídos há mais de 7 dias, tópicos marcados como difíceis ou aproveitamento abaixo de 65%.</p>
+              <div id="suggestedReviewsList"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Histórico de Revisões Concluídas</h3>
+            <div id="completedReviewsList"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 8. CONQUISTAS ==================== -->
+        <section class="view" id="view-conquistas">
+          <div class="card level-hero">
+            <div>
+              <span class="badge badge-primary" id="achLevelBadge">Nível 1</span>
+              <h2 class="mt-05" id="achLevelTitle">Iniciante Focado</h2>
+              <p class="muted-text">Cada atividade concluída fortalece sua constância. Dias de descanso fazem parte do processo e nunca geram penalidades.</p>
+            </div>
+            <div class="level-xp-box">
+              <div class="flex-between">
+                <span>Experiência acumulada</span>
+                <strong id="achXpFraction">0 / 250 XP</strong>
+              </div>
+              <div class="progress-bar mt-05">
+                <div class="progress-fill" id="achXpBar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="achievements-grid" id="achievementsGrid"></div>
+
+          <div class="card mt-1">
+            <h3>Histórico de Recompensas</h3>
+            <div id="xpHistoryList"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 9. RELATÓRIOS ==================== -->
+        <section class="view" id="view-relatorios">
+          <div class="section-header-flex">
+            <div>
+              <h2>Relatórios Mensais — Janeiro a Novembro 2027</h2>
+              <p class="muted-text">Consolidado automático dos seus dados reais mês a mês e comparativo de evolução.</p>
+            </div>
+            <select id="reportMonthSelect" aria-label="Selecionar mês do relatório">
+              <option value="2027-01">Janeiro 2027</option>
+              <option value="2027-02">Fevereiro 2027</option>
+              <option value="2027-03">Março 2027</option>
+              <option value="2027-04">Abril 2027</option>
+              <option value="2027-05">Maio 2027</option>
+              <option value="2027-06">Junho 2027</option>
+              <option value="2027-07">Julho 2027</option>
+              <option value="2027-08">Agosto 2027</option>
+              <option value="2027-09">Setembro 2027</option>
+              <option value="2027-10">Outubro 2027</option>
+              <option value="2027-11">Novembro 2027</option>
+            </select>
+          </div>
+
+          <div class="kpi-grid" id="monthlyReportKpis"></div>
+
+          <div class="grid-2-col">
+            <div class="card">
+              <h3>Desempenho por Área no Mês</h3>
+              <div id="monthlyAreaBreakdown"></div>
+            </div>
+            <div class="card">
+              <h3>Conteúdos que Precisam de Atenção e Dificuldades</h3>
+              <div id="monthlyAttentionList"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Comparação Mensal (Janeiro a Novembro 2027)</h3>
+            <div class="canvas-wrap"><canvas id="chartMonthlyComparison"></canvas></div>
+            <div class="table-responsive mt-1" id="monthlyComparisonTable"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 10. CONFIGURAÇÕES ==================== -->
+        <section class="view" id="view-configuracoes">
+          <div class="section-intro">
+            <h2>Configurações e Backup dos Dados</h2>
+            <p class="muted-text">Personalize suas metas e gerencie a segurança das suas informações locais.</p>
+          </div>
+
+          <div class="grid-2-col">
+            <div class="card">
+              <h3>Perfil e Metas de Rotina</h3>
+              <form id="settingsForm" class="stack-form">
+                <div class="form-group">
+                  <label for="cfgStudentName">Seu nome (saudação inicial)</label>
+                  <input type="text" id="cfgStudentName" placeholder="Estudante" />
+                </div>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label for="cfgHoursWeekday">Meta Seg–Sex (h/dia)</label>
+                    <input type="number" id="cfgHoursWeekday" min="0.5" max="14" step="0.5" value="4.5" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgHoursSaturday">Meta Sábado (h)</label>
+                    <input type="number" id="cfgHoursSaturday" min="0" max="14" step="0.5" value="6" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgHoursSunday">Meta Domingo (h)</label>
+                    <input type="number" id="cfgHoursSunday" min="0" max="14" step="0.5" value="5" />
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="cfgDefaultExamMin">Duração padrão simulado (min)</label>
+                    <input type="number" id="cfgDefaultExamMin" min="30" max="600" value="330" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgDefaultExamStart">Horário padrão simulado</label>
+                    <input type="time" id="cfgDefaultExamStart" value="13:30" />
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="cfgTheme">Tema visual</label>
+                    <select id="cfgTheme">
+                      <option value="light">Claro Neutro (Padrão)</option>
+                      <option value="dark">Escuro Suave</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgSoundAlerts">Alertas sonoros</label>
+                    <select id="cfgSoundAlerts">
+                      <option value="true">Ativados</option>
+                      <option value="false">Silenciosos</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Salvar Configurações</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3>Armazenamento Local e Backup</h3>
+              <div class="info-callout">
+                <strong>Como seus dados são salvos:</strong>
+                <p>Esta plataforma funciona 100% no seu navegador (via <code>LocalStorage</code>), sem exigir login ou servidores pagos. Se você limpar os dados do navegador, trocar de celular ou usar aba anônima, os registros locais não estarão lá. Por isso, <strong>faça backups regulares em arquivo JSON</strong>.</p>
+              </div>
+
+              <div class="backup-actions">
+                <button class="btn btn-primary btn-block" id="exportBackupBtn">Baixar Backup Completo (.json)</button>
+                <label class="btn btn-outline btn-block file-upload-label">
+                  <span>Importar Backup (.json)</span>
+                  <input type="file" id="importBackupInput" accept=".json,application/json" hidden />
+                </label>
+              </div>
+
+              <hr class="divider" />
+              <h4>Zona de Restauração</h4>
+              <div class="btn-group mt-05">
+                <button class="btn btn-outline btn-sm" id="resetSettingsOnlyBtn">Restaurar configurações padrão</button>
+                <button class="btn btn-danger btn-sm" id="wipeAllDataBtn">Apagar todos os dados</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Detalhe do Conteúdo (8 blocos obrigatórios) -->
+  <div class="modal-backdrop" id="topicModalBackdrop" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges" id="topicModalBadges"></div>
+          <h2 id="topicModalTitle">Título do Conteúdo</h2>
+        </div>
+        <button class="icon-btn" id="closeTopicModalBtn" aria-label="Fechar janela">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="topicModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Genérico (Agendar Revisão / Nova Tarefa / Simulado) -->
+  <div class="modal-backdrop" id="genericModalBackdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="genericModalTitle">
+      <div class="modal-header">
+        <h3 id="genericModalTitle">Modal</h3>
+        <button class="icon-btn" id="closeGenericModalBtn" aria-label="Fechar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="genericModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
